@@ -202,7 +202,7 @@ footer{font-size:13px;color:var(--mute)}
     <h2>지표 두 개 읽는 법</h2>
     <ul>
       <li><b>기대수익률</b>: 지금 주가에 샀을 때, 가정한 이익이 그대로 들어오면 매년 몇 %를 버는지. 건물로 치면 매입가 대비 실질 수익률이에요.</li>
-      <li><b>원금 회수 기간</b>: 할인 없이 이익을 쌓아서 매입가를 채우는 데 걸리는 시간이에요. 상가 투자에서 "몇 년 월세면 본전"이라고 말하는 것과 같아요.</li>
+      <li><b>이익으로 매입가 채우기까지</b>: 할인 없이 이익을 쌓아서 매입가를 채우는 데 걸리는 시간이에요. 상가 투자에서 "몇 년 월세면 본전"이라고 말하는 것과 같아요. 다 채운 뒤에도 건물은 그대로 내 것이고 팔 수도 있어요. 다만 삼성전자는 이익 대부분을 배당하지 않고 회사에 쌓아서, 그 돈이 내 통장이 아니라 회사 자본으로 들어가 있어요.</li>
       <li><b>현재 주가가 맞으려면</b>: 지금 가격을 정당화하려면 평범한 월세가 얼마여야 하는지를 거꾸로 계산해요.</li>
     </ul>
   </div>
@@ -442,9 +442,9 @@ function render(){
    let cum=0,t=0,done=null;
    for(const [amt,dur] of segs){if(cum+amt>=mc){done=t+(amt>0?dur*(mc-cum)/amt:0);break}cum+=amt;t+=dur}
    if(done===null){const gg=S.g/100;for(let k=0;k<500;k++){const amt=c.En*Math.pow(1+gg,k);if(amt<=0)break;if(cum+amt>=mc){done=t+(mc-cum)/amt;break}cum+=amt;t+=1}}
-   if(done===null)$('pay').innerHTML='원금 회수 <b>불가</b> · 가정한 이익으로는 지금 주가를 채우지 못해요';
+   if(done===null)$('pay').innerHTML='이익으로 매입가 채우기 <b>불가</b> · 가정한 이익으로는 지금 주가를 채우지 못해요';
    else{const dt=new Date(2026,10,25);dt.setMonth(dt.getMonth()+Math.round(done*12));
-     $('pay').innerHTML=`원금 회수까지 <b>약 ${done.toFixed(1)}년</b> · ${dt.getFullYear()}년 ${dt.getMonth()+1}월쯤`;}}
+     $('pay').innerHTML=`이익으로 매입가 채우기까지 <b>약 ${done.toFixed(1)}년</b> · ${dt.getFullYear()}년 ${dt.getMonth()+1}월쯤`;}}
   const mc=S.price*S.sh/1e12;
   $('kv').innerHTML=`<span>회사 전체 가치 <b>${fj(c.total)}조원</b></span><span>정상 이익 <b>${fj(c.En)}조원/년</b></span><span>정상 사업 비중 <b>${(c.normal/c.total*100).toFixed(0)}%</b></span><span>적정가 기준 PBR <b>${(c.total/S.cap).toFixed(2)}배</b></span><span>현재 PBR <b>${(mc/S.cap).toFixed(2)}배</b></span>`;
   drawHouse(c,$('house'));
