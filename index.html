@@ -131,6 +131,7 @@ footer{font-size:13px;color:var(--mute)}
 <nav class="tabs" role="tablist" aria-label="페이지">
   <button role="tab" id="t-intro" data-tab="intro" aria-controls="v-intro">계산 소개</button>
   <button role="tab" id="t-calc" data-tab="calc" aria-controls="v-calc">계산기</button>
+  <button role="tab" id="t-history" data-tab="history" aria-controls="v-history">HISTORY</button>
 </nav>
 
 <!-- ===================== 소개 ===================== -->
@@ -214,7 +215,8 @@ footer{font-size:13px;color:var(--mute)}
   <table class="lim stack">
     <thead><tr><th>한계</th><th>무슨 뜻인지</th><th>부동산으로 치면</th></tr></thead>
     <tbody>
-      <tr><td>이익을 전부 주주 몫으로 봐요</td><td>반도체는 매년 큰돈을 설비에 다시 넣어야 이익을 유지해요. 순이익을 다 가치로 더하면 실제로 주주가 쓸 수 있는 돈보다 크게 잡혀요. 다모다란이 가장 강조하는 '재투자'를 빼먹은 셈이에요.</td><td>매년 드는 리모델링비를 빼지 않은 월세</td></tr>
+      <tr><td>성장에 드는 공사비를 빼지 않았어요</td><td>순이익에서는 닳은 장비를 바꾸는 돈(감가상각비)이 이미 빠져 있어요. 하지만 회사를 키우는 데 드는 추가 공사비는 빠져 있지 않아요. 성장률을 0%보다 높게 두거나 정상 이익 배수를 1보다 크게 두면, 그 성장에 필요한 투자만큼 주주가 덜 가져간다고 봐야 해요. 다모다란은 '성장률 ÷ 자기자본이익률'만큼을 다시 넣어야 한다고 봐요. 성장률 2%, 자기자본이익률 10%라면 순이익의 20%예요.</td><td>층을 올려 월세가 오른다고 계산하면서 증축 공사비는 뺀 것</td></tr>
+      <tr><td>반도체는 건물이 빨리, 비싸게 낡아요</td><td>감가상각비는 과거에 산 장비 값을 기준으로 계산해요. 반도체는 공정이 바뀔 때마다 더 비싼 장비가 필요해서, 경쟁력을 지키는 데만 감가상각비보다 큰돈이 들 수 있어요. 그러면 성장하지 않아도 순이익이 실제로 쓸 수 있는 돈보다 크게 잡혀요. 2012~2025년에 삼성전자가 설비투자를 하고 남긴 현금(영업현금흐름 − 설비투자)은 순이익의 약 54%였어요.</td><td>수리비가 해마다 오르는데, 수선비를 옛날 공사비 기준으로만 떼어 둔 것</td></tr>
       <tr><td>정상 이익이 과거 5년 평균이에요</td><td>2021~2025년이 앞으로의 '평범한 해'를 대표한다는 보장은 없어요.</td><td>지난 5년 월세 평균이 앞으로도 시세라고 믿는 것</td></tr>
       <tr><td>가치 대부분이 '영원히'에서 나와요</td><td>정상 사업 덩어리가 전체의 큰 비중을 차지해요. 할인율과 성장률을 조금만 바꿔도 결과가 크게 흔들려요.</td><td>캡레이트 0.5%p에 건물값이 수억씩 바뀌는 것</td></tr>
       <tr><td>호황 이익은 남의 추정이에요</td><td>2027년 이익은 증권사 컨센서스를 썼어요. 반도체 이익 전망은 자주, 크게 빗나가요.</td><td>중개사가 말한 "이 정도 월세는 받아요"</td></tr>
@@ -316,6 +318,164 @@ footer{font-size:13px;color:var(--mute)}
 </footer>
 </div></section>
 </div>
+
+<!-- ===================== HISTORY ===================== -->
+<div class="view" id="v-history" role="tabpanel" aria-labelledby="t-history" hidden>
+<section class="band"><div class="wrap">
+  <h1>삼성전자는 번 돈을 얼마나 다시 넣었을까</h1>
+  <p class="sub">2012~2025년 사업보고서 14개의 연결 현금흐름표로 그렸어요. 단위는 조원이에요. 막대와 점에 마우스를 올리면 정확한 값이 나와요.</p>
+  <div class="ex" style="margin-top:18px">
+    <div class="card"><p class="h">14년 동안 영업으로 번 현금</p><div class="v">778.7조</div><p>순이익 444.9조에 감가상각비처럼 현금이 나가지 않는 비용을 되돌려 더한 돈이에요.</p></div>
+    <div class="card"><p class="h">설비에 다시 넣은 돈 (CapEx)</p><div class="v a">536.3조</div><p>영업으로 번 현금의 69%, 순이익으로 치면 121%예요.</p></div>
+    <div class="card"><p class="h">주주에게 돌려준 돈</p><div class="v">141.4조</div><p>배당과 자사주 매입을 합친 돈으로, 순이익의 32%예요.</p></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2>순이익만 보면 왜 헷갈릴까</h2>
+    <p style="margin:0 0 10px">감가상각비는 예전에 산 장비 값을 몇 년에 나눠 비용으로 빼는 거예요. 장부에서는 비용이지만 올해 통장에서 나간 돈은 없어요. 그래서 회사가 실제로 손에 쥔 현금은 대략 <b>순이익 + 감가상각비</b>이고, 이게 영업현금흐름에 가까워요.</p>
+    <p style="margin:0">반대로 설비투자 중 감가상각비만큼은 닳은 장비를 새것으로 바꾸는 돈이에요. 건물로 치면 매년 드는 리모델링비라서, 회사가 커지는 투자는 아니에요.</p>
+  </div>
+  <div>
+    <h2>그래서 두 가지로 봐요</h2>
+    <ul style="margin:0">
+      <li><b>설비투자 ÷ 영업현금흐름</b>: 실제로 번 현금 중 몇 %를 다시 설비에 넣었나. 현금끼리 비교라서 가장 직관적이에요.</li>
+      <li><b>(설비투자 − 감가상각비) ÷ 순이익</b>: 리모델링비를 빼고, 회사를 키우는 데 쓴 돈이 순이익의 몇 %인가.</li>
+    </ul>
+    <p class="note">감가상각비를 '유지에 드는 돈'으로 보는 건 어림값이에요. 반도체는 장비 값이 빨리 오르고 공정이 자주 바뀌어서, 실제 유지비는 이보다 클 수 있어요.</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>실제로 번 현금과 설비투자</h2>
+  <p class="sub">왼쪽 막대(순이익 + 감가상각비)가 대략 손에 쥔 현금이고, 오른쪽 붉은 막대가 설비에 쓴 돈이에요. 붉은 막대가 순이익보다 길어도 이상한 게 아니에요. 2023년에는 쥔 현금보다도 많이 썼어요.</p>
+  <div class="legend"><span><b style="background:var(--ink)"></b>순이익</span><span><b style="background:var(--acc4)"></b>감가상각비 (무형자산상각비 포함)</span><span><b style="background:var(--acc)"></b>설비투자 (유형 + 무형자산 취득)</span></div>
+  <div class="fig"><svg id="hs1" role="img" aria-label="연도별 순이익, 감가상각비, 설비투자 막대그래프"></svg></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>번 현금 중 설비에 넣은 비율</h2>
+  <p class="sub">붉은 선은 영업으로 번 현금 중 설비에 다시 넣은 비율이에요. 대부분 50~85% 사이이고, 2023년에만 100%를 넘었어요. 회색 선은 순이익 중 배당과 자사주로 돌려준 비율이에요. 2015년부터 크게 올랐어요.</p>
+  <div class="legend"><span><b style="background:var(--acc)"></b>설비투자 ÷ 영업현금흐름</span><span><b style="background:var(--acc4)"></b>주주환원 ÷ 순이익</span></div>
+  <div class="fig"><svg id="hs2" role="img" aria-label="연도별 재투자 비율과 주주환원율 선그래프"></svg></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>리모델링비를 빼고 순수하게 늘린 투자</h2>
+  <p class="sub">설비투자에서 감가상각비를 뺀 돈이에요. 2017년과 2021~2023년에 크게 늘렸고, 2019년에는 닳는 만큼도 다 채우지 않았어요. 2013~2025년 합계는 126.4조로, 같은 기간 순이익의 30%예요.</p>
+  <div class="fig"><svg id="hs3" role="img" aria-label="연도별 순재투자 막대그래프"></svg></div>
+  <p class="note">2012년은 보고서에 무형자산상각비가 없어서 빼고 그렸어요. 첫 그래프의 2012년 감가상각비도 유형자산 몫만 들어 있어요.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>주주 몫(자본)은 이렇게 불어났어요</h2>
+  <p class="sub">자본은 회사 재산에서 빚을 뺀, 주주가 가진 몫이에요. 건물로 치면 대출을 갚고 남는 내 지분이에요. 여기서는 비지배지분을 뺀 지배주주자본을 썼어요. 계산기의 '지배주주자본'과 같은 기준이에요.</p>
+  <div class="ex" style="margin-top:14px">
+    <div class="card"><p class="h">2012년 말 → 2025년 말</p><div class="v">117.1 → 424.3조</div><p>13년 만에 3.6배가 됐어요.</p></div>
+    <div class="card"><p class="h">연평균 증가율</p><div class="v a">연 10.4%</div><p>주주 몫이 해마다 평균 이만큼씩 불어났어요.</p></div>
+    <div class="card"><p class="h">2012~2025년 늘어난 자본 327.2조의 출처</p><div class="v">436.4 − 141.4 + 32.2</div><p>지배주주 순이익에서 주주환원을 빼고, 환율 같은 기타 변동을 더한 값이에요.</p></div>
+  </div>
+  <div class="fig" style="margin-top:18px"><svg id="hs4" role="img" aria-label="연도별 지배주주자본 막대그래프"></svg></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>해마다 자본이 왜 늘었나</h2>
+  <p class="sub">자본은 번 이익만큼 늘고, 배당과 자사주 매입으로 나간 만큼 줄어요. 나머지 '기타'는 해외 법인 재산을 원화로 바꿀 때 생기는 환율 차이, 갖고 있는 주식의 평가손익 같은 거예요. 붉은 점이 그해 자본이 실제로 늘어난 크기예요.</p>
+  <div class="legend"><span><b style="background:var(--ink)"></b>지배주주 순이익 (+)</span><span><b style="background:var(--acc4)"></b>주주환원: 배당 + 자사주 (−)</span><span><b style="background:var(--acc2)"></b>기타: 환율·평가손익 등</span><span><b style="background:var(--acc);border-radius:50%"></b>자본 순증가</span></div>
+  <div class="fig"><svg id="hs5" role="img" aria-label="연도별 자본 증감 원인 막대그래프"></svg></div>
+  <p class="note">주주환원은 현금흐름표의 배당금 지급과 자기주식 취득이에요. 배당금 지급에는 자회사가 소수주주에게 준 배당이 조금 섞여 있어서, 그만큼 '기타'에 오차가 들어가요. 자본은 각 연도 사업보고서의 요약재무정보에 있는 지배기업 소유주지분이에요.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<footer>
+  출처: 삼성전자 2012~2025년 사업보고서(DART) 연결 현금흐름표와 연결재무제표 주석(비용의 성격별 분류). 주주환원은 그해에 실제로 현금이 나간 배당금 지급과 자기주식 취득을 더한 값이라, 회사가 발표하는 결의 기준 주주환원율과는 다를 수 있어요. 2021년 배당에는 2020년 결산 특별배당이 들어 있어요.
+</footer>
+</div></section>
+</div>
+
+<script>
+{
+const HY=[2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const NI=[23.845,30.475,23.394,19.060,22.726,42.187,44.345,21.739,26.408,39.907,55.654,15.487,34.451,45.207];
+const OCF=[37.973,46.707,36.975,40.062,47.386,62.162,67.032,45.383,65.287,65.105,62.181,44.137,72.983,85.315];
+const CX=[23.616,24.092,23.367,27.382,25.191,43.776,30.577,28.618,40.272,49.829,53.127,60.534,53.742,52.153];
+const DA=[14.835,16.445,18.053,20.931,20.713,22.117,26.482,29.598,30.336,34.247,39.108,38.667,42.631,46.927];
+const RET=[1.265,1.250,3.359,8.145,10.823,15.155,11.069,9.639,9.677,20.510,9.814,9.864,12.701,18.086];
+const $=id=>document.getElementById(id);
+const f1=n=>(Math.round(n*10)/10).toLocaleString('ko-KR',{maximumFractionDigits:1});
+const pc=v=>Math.round(v*100)+'%';
+const n=HY.length;
+function box(id){const sv=$(id),W=sv.clientWidth,H=sv.clientHeight;if(!W||!H)return null;const mL=40,mR=10,mT=22,mB=30;return{sv,W,H,mL,mR,mT,mB,iw:W-mL-mR,ih:H-mT-mB,gw:(W-mL-mR)/n}}
+const yl=(i,gw)=>gw<46?"'"+String(HY[i]).slice(2):String(HY[i]);
+function xlabels(b){let g='';for(let i=0;i<n;i++)g+=`<text x="${b.mL+b.gw*(i+.5)}" y="${b.H-8}" text-anchor="middle">${yl(i,b.gw)}</text>`;return g}
+function c1(){const b=box('hs1');if(!b)return;
+  const maxV=Math.ceil(Math.max(...HY.map((_,i)=>Math.max(NI[i]+DA[i],CX[i])))*1.06/20)*20;
+  const y=v=>b.mT+b.ih*(1-v/maxV);let g='';
+  for(let v=0;v<=maxV;v+=20)g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line2)"/><text x="${b.mL-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const bw=Math.min(b.gw*0.38,28);
+  HY.forEach((yr,i)=>{const cx=b.mL+b.gw*(i+.5),x1=cx-bw-1,x2=cx+1;
+    g+=`<rect x="${x1}" y="${y(NI[i])}" width="${bw}" height="${y(0)-y(NI[i])}" fill="var(--ink)"><title>${yr}년 순이익 ${f1(NI[i])}조</title></rect>`;
+    g+=`<rect x="${x1}" y="${y(NI[i]+DA[i])}" width="${bw}" height="${y(NI[i])-y(NI[i]+DA[i])}" fill="var(--acc4)"><title>${yr}년 감가상각비 ${f1(DA[i])}조${i===0?' (유형자산 몫만)':''} · 순이익과 합쳐 ${f1(NI[i]+DA[i])}조</title></rect>`;
+    g+=`<rect x="${x2}" y="${y(CX[i])}" width="${bw}" height="${y(0)-y(CX[i])}" fill="var(--acc)"><title>${yr}년 설비투자 ${f1(CX[i])}조 · 순이익의 ${pc(CX[i]/NI[i])}</title></rect>`;
+    if(b.gw>=52)g+=`<text class="v" x="${x2+bw/2}" y="${y(CX[i])-5}" text-anchor="middle">${Math.round(CX[i])}</text>`});
+  g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  b.sv.innerHTML=g+xlabels(b)}
+function c2(){const b=box('hs2');if(!b)return;
+  const r1=HY.map((_,i)=>CX[i]/OCF[i]),r2=HY.map((_,i)=>RET[i]/NI[i]);
+  const maxV=Math.ceil(Math.max(...r1,...r2)*1.1*4)/4;
+  const y=v=>b.mT+b.ih*(1-v/maxV),X=i=>b.mL+b.gw*(i+.5);let g='';
+  for(let v=0;v<=maxV+1e-9;v+=0.25)g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line2)"/><text x="${b.mL-8}" y="${y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`;
+  g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(1)}" y2="${y(1)}" stroke="var(--ink)" stroke-dasharray="4 4"/><text x="${b.mL+6}" y="${y(1)-6}">번 현금 전부</text>`;
+  const line=(r,col,lab,up,name)=>{let s=`<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${r.map((v,i)=>X(i)+','+y(v)).join(' ')}"/>`;
+    r.forEach((v,i)=>{s+=`<circle cx="${X(i)}" cy="${y(v)}" r="4.5" fill="${col}" stroke="var(--bg)" stroke-width="2"><title>${HY[i]}년 ${name} ${pc(v)}</title></circle>`;
+      if(b.gw>=40)s+=`<text class="v" x="${X(i)}" y="${up?y(v)-10:y(v)+18}" text-anchor="middle">${pc(v)}</text>`});return s};
+  g+=line(r2,'var(--acc4)','',false,'주주환원 ÷ 순이익')+line(r1,'var(--acc)','',true,'설비투자 ÷ 영업현금흐름');
+  b.sv.innerHTML=g+xlabels(b)}
+function c3(){const b=box('hs3');if(!b)return;
+  const nr=HY.map((_,i)=>i===0?null:CX[i]-DA[i]);const vals=nr.filter(v=>v!==null);
+  const maxV=Math.ceil(Math.max(...vals)*1.15/5)*5,minV=Math.min(0,Math.floor(Math.min(...vals)/5)*5);
+  const y=v=>b.mT+b.ih*(1-(v-minV)/(maxV-minV));let g='';
+  for(let v=minV;v<=maxV;v+=5)g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line2)"/><text x="${b.mL-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const bw=Math.min(b.gw*0.6,40);
+  nr.forEach((v,i)=>{const cx=b.mL+b.gw*(i+.5);
+    if(v===null){g+=`<text x="${cx}" y="${y(0)-6}" text-anchor="middle">–</text>`;return}
+    const top=Math.min(y(v),y(0)),h=Math.abs(y(v)-y(0));
+    g+=`<rect x="${cx-bw/2}" y="${top}" width="${bw}" height="${Math.max(h,1)}" fill="${v>=0?'var(--acc)':'var(--acc4)'}"><title>${HY[i]}년 순재투자 ${f1(v)}조 · 순이익의 ${pc(v/NI[i])}</title></rect>`;
+    if(b.gw>=30)g+=`<text class="v" x="${cx}" y="${v>=0?y(v)-6:y(v)+16}" text-anchor="middle">${f1(v)}</text>`});
+  g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  b.sv.innerHTML=g+xlabels(b)}
+const EQ0=97.090,EQ=[117.094,144.443,162.182,172.877,186.424,207.213,240.069,254.915,267.670,296.238,345.186,353.234,391.688,424.313];
+const NIC=[23.185,29.821,23.082,18.695,22.416,41.345,43.891,21.505,26.091,39.244,54.730,14.473,33.621,44.261];
+function c4(){const b=box('hs4');if(!b)return;
+  const maxV=Math.ceil(Math.max(...EQ)*1.1/100)*100;const y=v=>b.mT+b.ih*(1-v/maxV);let g='';
+  for(let v=0;v<=maxV;v+=100)g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line2)"/><text x="${b.mL-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const bw=Math.min(b.gw*0.62,42);
+  EQ.forEach((v,i)=>{const cx=b.mL+b.gw*(i+.5),prev=i?EQ[i-1]:EQ0;
+    g+=`<rect x="${cx-bw/2}" y="${y(v)}" width="${bw}" height="${y(0)-y(v)}" fill="${i===n-1?'var(--acc)':'var(--ink)'}"><title>${HY[i]}년 말 지배주주자본 ${f1(v)}조 · 전년보다 ${f1(v-prev)}조 (${((v/prev-1)*100).toFixed(1)}%) 증가</title></rect>`;
+    if(b.gw>=34)g+=`<text class="v" x="${cx}" y="${y(v)-6}" text-anchor="middle">${Math.round(v)}</text>`});
+  g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  b.sv.innerHTML=g+xlabels(b)}
+function c5(){const b=box('hs5');if(!b)return;
+  const ch=EQ.map((v,i)=>v-(i?EQ[i-1]:EQ0)),oth=ch.map((c,i)=>c-NIC[i]+RET[i]);
+  const hi=Math.max(...HY.map((_,i)=>NIC[i]+Math.max(oth[i],0),...ch)),lo=Math.min(...HY.map((_,i)=>-RET[i]+Math.min(oth[i],0)));
+  const maxV=Math.ceil(hi*1.08/10)*10,minV=Math.floor(lo*1.1/10)*10;
+  const y=v=>b.mT+b.ih*(1-(v-minV)/(maxV-minV));let g='';
+  for(let v=minV;v<=maxV;v+=10)g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line2)"/><text x="${b.mL-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const bw=Math.min(b.gw*0.56,40);
+  const r=(x,a,c,col,t)=>`<rect x="${x}" y="${Math.min(y(a),y(c))}" width="${bw}" height="${Math.max(Math.abs(y(a)-y(c)),1)}" fill="${col}"><title>${t}</title></rect>`;
+  HY.forEach((yr,i)=>{const cx=b.mL+b.gw*(i+.5),x=cx-bw/2,o=oth[i];
+    g+=r(x,0,NIC[i],'var(--ink)',`${yr}년 지배주주 순이익 +${f1(NIC[i])}조`);
+    g+=r(x,0,-RET[i],'var(--acc4)',`${yr}년 주주환원 −${f1(RET[i])}조`);
+    if(o>=0)g+=r(x,NIC[i],NIC[i]+o,'var(--acc2)',`${yr}년 기타 +${f1(o)}조`);
+    else g+=r(x,-RET[i],-RET[i]+o,'var(--acc2)',`${yr}년 기타 ${f1(o)}조`);
+    g+=`<circle cx="${cx}" cy="${y(ch[i])}" r="5" fill="var(--acc)" stroke="var(--bg)" stroke-width="2"><title>${yr}년 자본 순증가 ${f1(ch[i])}조</title></circle>`;
+    if(b.gw>=40)g+=`<text class="v" x="${cx}" y="${y(Math.max(ch[i],NIC[i]+Math.max(o,0)))-8}" text-anchor="middle">+${f1(ch[i])}</text>`});
+  g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  b.sv.innerHTML=g+xlabels(b)}
+[['hs1',c1],['hs2',c2],['hs3',c3],['hs4',c4],['hs5',c5]].forEach(([id,fn])=>{new ResizeObserver(()=>fn()).observe($(id));fn()});
+}
+</script>
 
 <script>
 {
@@ -488,7 +648,7 @@ $('histReset').addEventListener('click',()=>{S.hist=D.hist.slice();S.hist.forEac
 const barRO=new ResizeObserver(()=>fitBar());barRO.observe($('bar'));
 const pbrRO=new ResizeObserver(()=>drawPbr());pbrRO.observe($('pbrSvg'));
 // tabs
-const views=['intro','calc'];
+const views=['intro','calc','history'];
 function show(){
   const h=location.hash.slice(1);const v=views.includes(h)?h:'intro';
   views.forEach(x=>{$('v-'+x).hidden=x!==v;const t=$('t-'+x);t.setAttribute('aria-selected',x===v);t.tabIndex=x===v?0:-1});
