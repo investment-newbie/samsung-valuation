@@ -96,6 +96,10 @@ table.lim td:first-child{font-weight:600;width:28%}
 .fig{position:relative;min-height:320px;margin-top:8px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .fig text{font:12px "Instrument Sans","Noto Sans KR",sans-serif;fill:var(--mute)}
 .fig text.v{fill:var(--ink);font-weight:600}
+#sens th.cn{white-space:normal;word-break:keep-all;text-align:left;line-height:1.3;width:1%}
+#sens tbody th{width:1%}
+@media(max-width:600px){#sens{font-size:13px}#sens th,#sens td{padding:8px 3px}}
+@media(max-width:380px){#sens th,#sens td{padding:8px 2px}#sens{font-size:12.5px}#sens th.cn{font-size:12px}#sens .ln{display:none}}
 footer{font-size:13px;color:var(--mute)}
 .house{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr);column-gap:22px;margin-top:26px;max-width:920px}
 .house .b{position:relative;margin:0 8%}
@@ -211,7 +215,7 @@ footer{font-size:13px;color:var(--mute)}
     <thead><tr><th>한계</th><th>무슨 뜻인지</th><th>부동산으로 치면</th></tr></thead>
     <tbody>
       <tr><td>이익을 전부 주주 몫으로 봐요</td><td>반도체는 매년 큰돈을 설비에 다시 넣어야 이익을 유지해요. 순이익을 다 가치로 더하면 실제로 주주가 쓸 수 있는 돈보다 크게 잡혀요. 다모다란이 가장 강조하는 '재투자'를 빼먹은 셈이에요.</td><td>매년 드는 리모델링비를 빼지 않은 월세</td></tr>
-      <tr><td>정상 이익이 과거 5년 평균이에요</td><td>2021~2025년이 앞으로의 '평범한 해'를 대표한다는 보장은 없어요. 2021년 값은 출처도 확인되지 않았어요.</td><td>지난 5년 월세 평균이 앞으로도 시세라고 믿는 것</td></tr>
+      <tr><td>정상 이익이 과거 5년 평균이에요</td><td>2021~2025년이 앞으로의 '평범한 해'를 대표한다는 보장은 없어요.</td><td>지난 5년 월세 평균이 앞으로도 시세라고 믿는 것</td></tr>
       <tr><td>가치 대부분이 '영원히'에서 나와요</td><td>정상 사업 덩어리가 전체의 큰 비중을 차지해요. 할인율과 성장률을 조금만 바꿔도 결과가 크게 흔들려요.</td><td>캡레이트 0.5%p에 건물값이 수억씩 바뀌는 것</td></tr>
       <tr><td>호황 이익은 남의 추정이에요</td><td>2027년 이익은 증권사 컨센서스를 썼어요. 반도체 이익 전망은 자주, 크게 빗나가요.</td><td>중개사가 말한 "이 정도 월세는 받아요"</td></tr>
       <tr><td>쌓인 자본이 전부 돈은 아니에요</td><td>올해 늘어난 자본은 현금일 수도, 설비나 재고일 수도 있어요. 배당이나 자사주로 주주에게 돌아온다는 보장도 없어요.</td><td>금고 돈인 줄 알았는데 건물 수리에 이미 쓴 돈</td></tr>
@@ -308,7 +312,7 @@ footer{font-size:13px;color:var(--mute)}
 
 <section class="band" style="padding-top:0"><div class="wrap">
 <footer>
-  기본값 출처: 지배주주자본·주식수·2024~2025년 순이익은 삼성전자 2026년 3분기 보고서, 4분기는 Investing.com 컨센서스 EPS 16,409원 × 주식수, 2027년은 하나증권(2026.11.23) 영업이익 624조원에 순이익률 76% 가정, 2022~2023년은 증권사 리포트, 2021년(39.2조원)은 출처 미확인 값이에요. 2028년 이후 연도를 추가할 때 들어가는 기본값은 바로 앞 연도 값을 복사한 것일 뿐 전망이 아니에요. 세금·배당소득세는 반영하지 않았어요. 투자 권유가 아닌 계산 도구예요.
+  기본값 출처: 지배주주자본·주식수는 삼성전자 2026년 3분기 보고서, 2021~2025년 순이익은 공시정보, 4분기는 Investing.com 컨센서스 EPS 16,409원 × 주식수, 2027년은 하나증권(2026.11.23) 영업이익 624조원에 순이익률 76% 가정이에요. 2028년 이후 연도를 추가할 때 들어가는 기본값은 바로 앞 연도 값을 복사한 것일 뿐 전망이 아니에요. 세금·배당소득세는 반영하지 않았어요. 투자 권유가 아닌 계산 도구예요.
 </footer>
 </div></section>
 </div>
@@ -449,7 +453,7 @@ function render(){
   // sensitivity
   const sum=S.years.reduce((a,b)=>a+b,0);
   const rs=[-3,-2,-1,0,1,2,3].map(x=>Math.round((S.r+x)*10)/10).filter(v=>v>0),ms=[0.8,0.9,1,1.1,1.2];
-  let h='<thead><tr><th>할인율 \\ 명시 이익</th>'+ms.map(m=>`<th>×${m.toFixed(1)}<small>합 ${fmt(sum*m)}조</small></th>`).join('')+'</tr></thead><tbody>';
+  let h='<thead><tr><th class="cn">할인율&nbsp;\\<br><span class="ln">명시 </span>이익</th>'+ms.map(m=>`<th>×${m.toFixed(1)}<small>합 ${fmt(sum*m)}조</small></th>`).join('')+'</tr></thead><tbody>';
   rs.forEach(rv=>{h+=`<tr><th>${rv}%</th>`+ms.map(m=>{if(!(rv>S.g))return '<td>–</td>';const v=calc(Object.assign({},S,{r:rv,years:S.years.map(y=>y*m)})).vps;const cur=Math.abs(rv-S.r)<1e-9&&m===1;return `<td class="${v>S.price?'hi':''}${cur?' cur':''}">${fmt(v)}</td>`}).join('')+'</tr>'});
   $('sens').innerHTML=h+'</tbody>';
   // breakeven
