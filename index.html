@@ -418,7 +418,10 @@ function c1(){const b=box('hs1');if(!b)return;
     g+=`<rect x="${x1}" y="${y(NI[i])}" width="${bw}" height="${y(0)-y(NI[i])}" fill="var(--ink)"><title>${yr}년 순이익 ${f1(NI[i])}조</title></rect>`;
     g+=`<rect x="${x1}" y="${y(NI[i]+DA[i])}" width="${bw}" height="${y(NI[i])-y(NI[i]+DA[i])}" fill="var(--acc4)"><title>${yr}년 감가상각비 ${f1(DA[i])}조${i===0?' (유형자산 몫만)':''} · 순이익과 합쳐 ${f1(NI[i]+DA[i])}조</title></rect>`;
     g+=`<rect x="${x2}" y="${y(CX[i])}" width="${bw}" height="${y(0)-y(CX[i])}" fill="var(--acc)"><title>${yr}년 설비투자 ${f1(CX[i])}조 · 순이익의 ${pc(CX[i]/NI[i])}</title></rect>`;
-    if(b.gw>=52)g+=`<text class="v" x="${x2+bw/2}" y="${y(CX[i])-5}" text-anchor="middle">${Math.round(CX[i])}</text>`});
+    if(b.gw>=52){g+=`<text class="v" x="${x2+bw/2}" y="${y(CX[i])-5}" text-anchor="middle">${Math.round(CX[i])}</text>`;
+      const hN=y(0)-y(NI[i]),hD=y(NI[i])-y(NI[i]+DA[i]);
+      if(hN>=16)g+=`<text x="${x1+bw/2}" y="${y(NI[i])+13}" text-anchor="middle" style="fill:var(--bg);font-weight:600">${Math.round(NI[i])}</text>`;
+      if(hD>=16)g+=`<text x="${x1+bw/2}" y="${y(NI[i]+DA[i])+13}" text-anchor="middle" style="fill:#fff;font-weight:600">${Math.round(DA[i])}</text>`}});
   g+=`<line x1="${b.mL}" x2="${b.W-b.mR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
   b.sv.innerHTML=g+xlabels(b)}
 function c2(){const b=box('hs2');if(!b)return;
